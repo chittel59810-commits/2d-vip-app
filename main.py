@@ -6,7 +6,7 @@ from flask import Flask, send_file
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 # ================= CONFIG =================
-BOT_TOKEN = "8812950107:AAGUIzufJHMM8oDySSP09OEPRk20z2PueYw"
+BOT_TOKEN = "9106373620:AAHZXX6zRxfh5WrSqQ2xQlXilkpuC3wf50Y"
 ADMIN_ID = 7102568821
 FIREBASE_DB_URL = "https://d-admin-65099-default-rtdb.firebaseio.com"
 
