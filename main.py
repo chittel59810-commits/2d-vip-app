@@ -4,6 +4,8 @@ import requests
 import telebot
 from flask import Flask, send_file
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
+from datetime import datetime
+import pytz
 
 # ================= CONFIG =================
 BOT_TOKEN = "9106373620:AAHZXX6zRxfh5WrSqQ2xQlXilkpuC3wf50Y"
@@ -16,6 +18,7 @@ RATE_3D = 550
 
 bot = telebot.TeleBot(BOT_TOKEN)
 app = Flask(__name__)
+mm_tz = pytz.timezone('Asia/Yangon')
 
 # ---------------- FIREBASE HELPERS ----------------
 def fb_get(path):
@@ -38,6 +41,18 @@ def fb_put(path, data):
         return res.status_code == 200
     except:
         return False
+        
+def fb_post(path, data):
+    try:
+        res = requests.post(f"{FIREBASE_DB_URL}/{path}.json", json=data, timeout=10)
+        return res.status_code == 200
+    except:
+        return False
+
+def add_history(phone, h_type, amount, desc):
+    now = datetime.now(mm_tz).strftime("%Y-%m-%d %I:%M %p")
+    data = {"type": h_type, "amount": amount, "desc": desc, "time": now}
+    fb_post(f"users/{phone}/history", data)
 
 # ---------------- WEB SERVER ----------------
 @app.route('/')
@@ -66,8 +81,7 @@ def send_admin_panel(message):
         InlineKeyboardButton("🔄 အဖွင့်/အပိတ် ပြောင်းရန်", callback_data="toggle_market"),
         InlineKeyboardButton("🚫 ပိတ်ဂဏန်း (Hot)", callback_data="set_hot"),
         InlineKeyboardButton("🏆 2D ပေါက်ဂဏန်း", callback_data="win_2d"),
-        InlineKeyboardButton("🏆 3D ပေါက်ဂဏန်း", callback_data="win_3d"),
-        InlineKeyboardButton("🗑️ စာရင်းဟောင်းရှင်းမည်", callback_data="clear_bets")
+        InlineKeyboardButton("🏆 3D ပေါက်ဂဏန်း", callback_data="win_3d")
     )
     bot.send_message(
         ADMIN_ID,
@@ -92,16 +106,42 @@ def handle_callbacks(call):
                 return
             new_bal = (user_data.get("balance", 0)) + amt
             fb_patch(f"users/{phone}", {"balance": new_bal})
+            add_history(phone, "Deposit", amt, "ငွေသွင်း အောင်မြင်သည်")
             tag = f"\n\n✅ **APPROVED** (လက်ကျန်ငွေ: {new_bal:,} Ks)"
             bot.answer_callback_query(call.id, "✅ ငွေသွင်းမှု အတည်ပြုပြီးပါပြီ။")
         else:
+            add_history(phone, "Deposit", amt, "ငွေသွင်း ပယ်ချခံရသည်")
             tag = "\n\n❌ **REJECTED**"
             bot.answer_callback_query(call.id, "❌ ပယ်ဖျက်လိုက်ပါပြီ။")
 
-        if call.message.photo:
-            bot.edit_message_caption(call.message.caption + tag, ADMIN_ID, call.message.message_id, parse_mode="Markdown")
+        try:
+            if call.message.photo:
+                bot.edit_message_caption(call.message.caption + tag, ADMIN_ID, call.message.message_id, parse_mode="Markdown")
+            else:
+                bot.edit_message_text(call.message.text + tag, ADMIN_ID, call.message.message_id, parse_mode="Markdown")
+        except Exception as e:
+            print("Edit Error:", e)
+
+    elif call.data.startswith("wd_"):
+        _, decision, phone, amt_str = call.data.split("_")
+        amt = int(amt_str)
+        if decision == "ok":
+            add_history(phone, "Withdraw", amt, "ငွေထုတ် အောင်မြင်သည်")
+            bot.answer_callback_query(call.id, "✅ ငွေထုတ်မှု အတည်ပြုပြီးပါပြီ။")
+            tag = "\n\n✅ **APPROVED**"
         else:
+            user_data = fb_get(f"users/{phone}")
+            if user_data:
+                new_bal = user_data.get("balance", 0) + amt
+                fb_patch(f"users/{phone}", {"balance": new_bal})
+            add_history(phone, "Withdraw", amt, "ငွေထုတ် ပယ်ချခံရသည် (ငွေပြန်အမ်းပါသည်)")
+            bot.answer_callback_query(call.id, "❌ ငွေထုတ်မှု ပယ်ချလိုက်ပါပြီ။")
+            tag = "\n\n❌ **REJECTED** (Refunded)"
+            
+        try:
             bot.edit_message_text(call.message.text + tag, ADMIN_ID, call.message.message_id, parse_mode="Markdown")
+        except:
+            pass
 
     elif call.data in ["sum_2d", "sum_3d"]:
         db_node = "bets_2d" if call.data == "sum_2d" else "bets_3d"
@@ -138,10 +178,6 @@ def handle_callbacks(call):
         msg = bot.send_message(ADMIN_ID, f"🏆 ထွက်ရှိသော **{mode} ပေါက်ဂဏန်း** ကို ရိုက်ထည့်ပါ:", parse_mode="Markdown")
         bot.register_next_step_handler(msg, lambda m: settle_winners(m, mode))
 
-    elif call.data == "clear_bets":
-        fb_put("bets_2d", {})
-        fb_put("bets_3d", {})
-        bot.send_message(ADMIN_ID, "🗑️ 2D နှင့် 3D စာရင်းဟောင်းများ အားလုံး ရှင်းလင်းပြီးပါပြီ။")
 
 def save_hot_numbers(message):
     if message.from_user.id != ADMIN_ID: return
@@ -169,6 +205,7 @@ def settle_winners(message, mode):
                 phone = b.get("user_phone")
                 amt = items[win_num]
                 winners_map[phone] = winners_map.get(phone, 0) + amt
+            # Set to SETTLED so it disappears from user active bets
             fb_patch(f"{db_node}/{key}", {"status": "SETTLED"})
 
     report = f"🏆 **{mode} ပေါက်ဂဏန်း ({win_num}) စာရင်းရှင်းတမ်း**\n\n"
@@ -181,6 +218,7 @@ def settle_winners(message, mode):
             if u:
                 new_bal = u.get("balance", 0) + payout
                 fb_patch(f"users/{phone}", {"balance": new_bal})
+                add_history(phone, "Win", payout, f"{mode} ({win_num}) ပေါက်ငွေ")
                 report += f"• **{u.get('name')}** (`{phone}`): {win_amt:,} Ks ပေါက် -> လျော်ကြေး **{payout:,} Ks** ထည့်ပေးပြီး\n"
 
     bot.send_message(ADMIN_ID, report, parse_mode="Markdown")
