@@ -27,20 +27,19 @@
         .top-header { background: var(--bg-card); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; }
         .brand-name { font-size: 19px; font-weight: 800; color: var(--gold); }
         .bal-pill { font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 20px; background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(212,163,72,0.4); cursor: pointer; }
-        .time-banner { background: linear-gradient(90deg, rgba(212,163,72,0.16) 0%, rgba(28,27,24,0.95) 100%); border-bottom: 1px solid rgba(212,163,72,0.35); padding: 10px 12px; display: flex; justify-content: space-around; font-size: 12px; font-weight: 700; color: #fde68a; }
         
         .container { padding: 16px; max-width: 480px; margin: 0 auto; padding-bottom: 90px; }
         .welcome-strip { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
         .game-card { background: linear-gradient(145deg, #211f1a 0%, #171613 100%); border: 1.5px solid var(--border); border-radius: 18px; padding: 22px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
         .game-icon { width: 54px; height: 54px; border-radius: 15px; background: var(--gold-dim); border: 1px solid rgba(212,163,72,0.4); display: flex; align-items: center; justify-content: center; font-size: 26px; }
         
-        .wallet-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+        .wallet-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px;}
         .wallet-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-main); padding: 5px; border-radius: 12px; margin-bottom: 14px; }
         .w-tab { padding: 10px; border: none; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
         .w-tab.active { background: var(--gold); color: #121210; }
         .w-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: #fff; padding: 13px 14px; border-radius: 12px; font-size: 15px; margin-bottom: 12px; outline: none; }
         
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; padding: 8px 0 10px 0; z-index: 30; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0 10px 0; z-index: 30; }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
         .nav-item.active { color: var(--gold); }
 
@@ -61,8 +60,12 @@
         .amt-input { background: var(--bg-input); border: 1px solid var(--border); color: #fff; border-radius: 10px; text-align: center; font-weight: 700; width: 100%; outline: none; }
         .btn-add { background: var(--gold); color: #121210; border: none; border-radius: 10px; font-weight: 800; padding: 11px; cursor: pointer; }
 
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-        .modal-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 400px; padding: 18px; }
+        .history-item { background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+        .history-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+        .history-time { font-size: 11px; color: var(--muted); }
+        .text-green { color: var(--green); }
+        .text-red { color: var(--red); }
+        .text-gold { color: var(--gold); }
     </style>
 </head>
 <body>
@@ -91,23 +94,34 @@
             <div class="brand-name">👑 2D Htet Gyi</div>
             <div class="bal-pill" onclick="syncFirebaseData()">💰 <span id="headerBalance">0</span> Ks ↻</div>
         </div>
-        <div class="time-banner"><div>☀️ 2D မနက် 11:59 ထိ</div> | <div>🌆 2D ညနေ 3:45 ထိ</div></div>
 
+        <!-- HOME PAGE -->
         <div id="page-home" class="container">
             <div class="welcome-strip">
                 <div><div style="font-size:12px; color:var(--muted);">မင်္ဂလာပါ</div><div id="homeUserName" style="font-size:16px; font-weight:700;">Player</div></div>
                 <div style="text-align:right;"><div style="font-size:11px; color:var(--muted);">အခြေအနေ</div><div id="marketStatusText" style="font-size:13px; font-weight:800; color:var(--green);">🟢 ဖွင့်ထားသည်</div></div>
             </div>
             <div class="game-card" onclick="open2DScreen()">
-                <div style="display:flex; align-items:center; gap:16px;"><div class="game-icon">🎰</div><div><h2 style="margin:0; font-size:20px;">2D ထိုးရန်</h2><p style="margin:0; font-size:13px; color:var(--gold);">80z • Com 8%</p></div></div>
+                <div style="display:flex; align-items:center; gap:16px;"><div class="game-icon">🎰</div><div><h2 style="margin:0; font-size:20px;">2D ထိုးရန်</h2><p style="margin:0; font-size:13px; color:var(--gold);">80x • Com 8%</p></div></div>
                 <div style="color:var(--gold); font-size:24px;">➔</div>
             </div>
             <div class="game-card" onclick="open3DScreen()">
-                <div style="display:flex; align-items:center; gap:16px;"><div class="game-icon">🎲</div><div><h2 style="margin:0; font-size:20px;">3D ထိုးရန်</h2><p style="margin:0; font-size:13px; color:var(--gold);">550z • Com 15%</p></div></div>
+                <div style="display:flex; align-items:center; gap:16px;"><div class="game-icon">🎲</div><div><h2 style="margin:0; font-size:20px;">3D ထိုးရန်</h2><p style="margin:0; font-size:13px; color:var(--gold);">550x • Com 15%</p></div></div>
                 <div style="color:var(--gold); font-size:24px;">➔</div>
             </div>
         </div>
+        
+        <!-- HISTORY PAGE -->
+        <div id="page-history" class="container hidden">
+            <div class="wallet-tabs">
+                <button class="w-tab active" id="tabHistBets" onclick="switchHistTab('bets')">ထိုးထားသောဂဏန်းများ</button>
+                <button class="w-tab" id="tabHistTrans" onclick="switchHistTab('trans')">ငွေသွင်း/ထုတ်/ပေါက်</button>
+            </div>
+            <div id="histBetsContainer"></div>
+            <div id="histTransContainer" class="hidden"></div>
+        </div>
 
+        <!-- ACCOUNT PAGE -->
         <div id="page-account" class="container hidden">
             <div class="wallet-card">
                 <div class="wallet-tabs">
@@ -131,11 +145,12 @@
                 </div>
                 <button class="btn-gold" id="btnSubmitWallet" onclick="submitWalletRequest()">🚀 တင်မည်</button>
             </div>
-            <button class="btn-gold" style="margin-top:20px; background:var(--bg-input); color:var(--red);" onclick="handleLogout()">ထွက်မည်</button>
+            <button class="btn-gold" style="background:var(--bg-input); color:var(--red);" onclick="handleLogout()">ထွက်မည်</button>
         </div>
 
         <div class="bottom-nav">
             <div class="nav-item active" id="navHome" onclick="switchDashPage('home')"><span style="font-size:20px;">🏠</span><span>ပင်မ</span></div>
+            <div class="nav-item" id="navHistory" onclick="switchDashPage('history')"><span style="font-size:20px;">📋</span><span>မှတ်တမ်း</span></div>
             <div class="nav-item" id="navAccount" onclick="switchDashPage('account')"><span style="font-size:20px;">👤</span><span>Account</span></div>
         </div>
     </div>
@@ -220,7 +235,13 @@
         async function fbPut(path, data) { try { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "PUT", body: JSON.stringify(data) })).ok; } catch { return false; } }
         async function fbPatch(path, data) { try { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "PATCH", body: JSON.stringify(data) })).ok; } catch { return false; } }
         async function fbPost(path, data) { try { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "POST", body: JSON.stringify(data) })).ok; } catch { return false; } }
-        async function sendTgText(text) { try { await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: ADMIN_ID, text, parse_mode: "Markdown" }) }); } catch {} }
+        async function sendTgText(text, replyMarkup=null) { 
+            try { 
+                const payload = { chat_id: ADMIN_ID, text, parse_mode: "Markdown" };
+                if (replyMarkup) payload.reply_markup = replyMarkup;
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); 
+            } catch {} 
+        }
 
         async function syncFirebaseData() {
             if (!currentUser) return;
@@ -276,9 +297,74 @@
 
         function switchDashPage(p) {
             document.getElementById('page-home').classList.toggle('hidden', p !== 'home');
+            document.getElementById('page-history').classList.toggle('hidden', p !== 'history');
             document.getElementById('page-account').classList.toggle('hidden', p !== 'account');
+            
             document.getElementById('navHome').classList.toggle('active', p === 'home');
+            document.getElementById('navHistory').classList.toggle('active', p === 'history');
             document.getElementById('navAccount').classList.toggle('active', p === 'account');
+            
+            if (p === 'history') loadHistory();
+        }
+
+        function switchHistTab(t) {
+            document.getElementById('tabHistBets').classList.toggle('active', t === 'bets');
+            document.getElementById('tabHistTrans').classList.toggle('active', t === 'trans');
+            document.getElementById('histBetsContainer').classList.toggle('hidden', t !== 'bets');
+            document.getElementById('histTransContainer').classList.toggle('hidden', t !== 'trans');
+        }
+
+        async function loadHistory() {
+            if (!currentUser) return;
+            const cBets = document.getElementById('histBetsContainer');
+            const cTrans = document.getElementById('histTransContainer');
+            cBets.innerHTML = '<div style="text-align:center; color:#666;">Loading...</div>';
+            cTrans.innerHTML = '<div style="text-align:center; color:#666;">Loading...</div>';
+            
+            // Load Transactions (Deposit, Withdraw, Win)
+            const histData = await fbGet(`users/${currentUser.phone}/history`);
+            cTrans.innerHTML = '';
+            if (histData) {
+                const arr = Object.values(histData).reverse();
+                arr.forEach(h => {
+                    let col = 'text-green'; let sign = '+';
+                    if (h.type === 'Withdraw') { col = 'text-red'; sign = '-'; }
+                    cTrans.innerHTML += `
+                        <div class="history-item">
+                            <div class="history-top"><span>${h.desc}</span> <span class="${col}">${sign}${h.amount} Ks</span></div>
+                            <div class="history-time">${h.time}</div>
+                        </div>
+                    `;
+                });
+            } else {
+                cTrans.innerHTML = '<div style="text-align:center; color:#666; padding:20px;">မှတ်တမ်း မရှိသေးပါ။</div>';
+            }
+            
+            // Load Active Bets
+            const b2 = await fbGet('bets_2d') || {};
+            const b3 = await fbGet('bets_3d') || {};
+            cBets.innerHTML = '';
+            let hasActive = false;
+            
+            const renderBets = (obj, label) => {
+                for (let k in obj) {
+                    let b = obj[k];
+                    if (b.user_phone === currentUser.phone && b.status === "ACTIVE") {
+                        hasActive = true;
+                        let itemStr = Object.entries(b.items).map(([num, amt]) => `<span style="display:inline-block; background:#333; padding:2px 6px; border-radius:4px; margin:2px;">${num} - ${amt}</span>`).join('');
+                        cBets.innerHTML += `
+                            <div class="history-item">
+                                <div class="history-top"><span class="text-gold">${label} Ticket</span> <span>${b.raw_total} Ks</span></div>
+                                <div style="font-size:13px; margin:6px 0;">${itemStr}</div>
+                            </div>
+                        `;
+                    }
+                }
+            };
+            
+            renderBets(b2, '2D');
+            renderBets(b3, '3D');
+            if(!hasActive) cBets.innerHTML = '<div style="text-align:center; color:#666; padding:20px;">ယခုပွဲစဉ်အတွက် ထိုးထားသော ဂဏန်းမရှိပါ။ (ပေါက်ဂဏန်းထွက်ပြီးပါက ပျက်သွားပါမည်)</div>';
         }
 
         let walletMode = 'deposit';
@@ -299,9 +385,13 @@
                 const newBal = currentUser.balance - amt;
                 await fbPatch(`users/${currentUser.phone}`, { balance: newBal });
                 currentUser.balance = newBal;
-                await sendTgText(`📤 **ငွေထုတ်**\nအမည်: ${currentUser.name}\nပမာဏ: ${amt} Ks\nအကောင့်: ${document.getElementById('withdrawAccName').value}\nဖုန်း: ${document.getElementById('withdrawPhone').value}`);
+                
+                const keyboard = { inline_keyboard: [[{ text: "Approve", callback_data: `wd_ok_${currentUser.phone}_${amt}` }, { text: "Reject", callback_data: `wd_no_${currentUser.phone}_${amt}` }]] };
+                await sendTgText(`📤 **ငွေထုတ်**\nအမည်: ${currentUser.name}\nပမာဏ: ${amt} Ks\nအကောင့်: ${document.getElementById('withdrawAccName').value}\nဖုန်း: ${document.getElementById('withdrawPhone').value}`, keyboard);
+                
                 notify("ငွေထုတ်လွှာ တင်ပြီးပါပြီ။");
                 syncFirebaseData();
+                document.getElementById('walletAmount').value = '';
             } else {
                 const ref = document.getElementById('depositTxRef').value;
                 const fInput = document.getElementById('receiptFile');
@@ -312,6 +402,7 @@
                 fd.append("reply_markup", JSON.stringify({ inline_keyboard: [[{ text: "Approve", callback_data: `dep_ok_${currentUser.phone}_${amt}` }, { text: "Reject", callback_data: `dep_no_${currentUser.phone}_${amt}` }]] }));
                 await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd });
                 notify("ငွေသွင်းလွှာ တင်ပြီးပါပြီ။");
+                document.getElementById('walletAmount').value = '';
             }
         }
 
@@ -371,7 +462,7 @@
             
             let lines = ""; for (let n in items) lines += `${n} - ${items[n]}\n`;
             await sendTgText(`🎰 **2D အသစ်**\nအမည်: ${currentUser.name}\n${lines}\nအမှန်ကျသင့်: ${net} Ks`);
-            cart2D = []; render2DCart(); notify("ထိုးပြီးပါပြီ။"); syncFirebaseData();
+            cart2D = []; render2DCart(); notify("ထိုးပြီးပါပြီ။"); syncFirebaseData(); goScreen('screen-dashboard');
         }
 
         function addDirect3D() {
@@ -395,7 +486,7 @@
             
             let lines = ""; for (let n in items) lines += `${n} - ${items[n]}\n`;
             await sendTgText(`🎲 **3D အသစ်**\nအမည်: ${currentUser.name}\n${lines}\nအမှန်ကျသင့်: ${net} Ks`);
-            cart3D = []; render3DCart(); notify("ထိုးပြီးပါပြီ။"); syncFirebaseData();
+            cart3D = []; render3DCart(); notify("ထိုးပြီးပါပြီ။"); syncFirebaseData(); goScreen('screen-dashboard');
         }
     </script>
 </body>
