@@ -44,9 +44,15 @@
         .nav-item.active { color: var(--gold); }
 
         .game-top-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--bg-main); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; }
-        .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-main); border-bottom: 1px solid var(--border); }
-        .sub-tab { padding: 12px; text-align: center; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
+        .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bg-main); border-bottom: 1px solid var(--border); }
+        .sub-tab { padding: 12px 5px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
         .sub-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+        
+        .session-banner { background: var(--bg-card); padding: 10px 16px; border-bottom: 1px solid var(--border); }
+        .close-alert { color: var(--red); font-size: 12px; font-weight: 800; text-align: center; margin-bottom: 10px; }
+        .session-radios { display: flex; justify-content: center; gap: 15px; font-size: 14px; font-weight: 700; }
+        .session-radios label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
         .grid-5 { padding: 12px; padding-bottom: 120px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
         .num-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 2px 9px 2px; text-align: center; font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; }
         .num-cell.selected { background: var(--gold); color: #121210; border-color: #fde68a; }
@@ -58,7 +64,7 @@
         .btn-r { background: var(--bg-input); border: 1px solid var(--border); color: #fff; border-radius: 10px; font-weight: 800; cursor: pointer; }
         .btn-r.active { background: var(--gold); color: #121210; border-color: var(--gold); }
         .amt-input { background: var(--bg-input); border: 1px solid var(--border); color: #fff; border-radius: 10px; text-align: center; font-weight: 700; width: 100%; outline: none; }
-        .btn-add { background: var(--gold); color: #121210; border: none; border-radius: 10px; font-weight: 800; padding: 11px; cursor: pointer; }
+        .btn-add { background: var(--gold); color: #121210; border: none; border-radius: 10px; font-weight: 800; padding: 11px; cursor: pointer; width: 100%; }
 
         .history-item { background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
         .history-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
@@ -114,8 +120,8 @@
         <!-- HISTORY PAGE -->
         <div id="page-history" class="container hidden">
             <div class="wallet-tabs">
-                <button class="w-tab active" id="tabHistBets" onclick="switchHistTab('bets')">ထိုးထားသောဂဏန်းများ</button>
-                <button class="w-tab" id="tabHistTrans" onclick="switchHistTab('trans')">ငွေသွင်း/ထုတ်/ပေါက်</button>
+                <button class="w-tab active" id="tabHistBets" onclick="switchHistTab('bets')">ထိုးထားသောဂဏန်း</button>
+                <button class="w-tab" id="tabHistTrans" onclick="switchHistTab('trans')">ငွေသွင်း/ထုတ်</button>
             </div>
             <div id="histBetsContainer"></div>
             <div id="histTransContainer" class="hidden"></div>
@@ -162,10 +168,23 @@
             <div style="font-size:18px; font-weight:800;">2D ထိုးရန်</div>
             <div style="width:20px;"></div>
         </div>
+        
+        <!-- Session Banner (2D) -->
+        <div class="session-banner">
+            <div class="close-alert">⏱️ ပိတ်ချိန် - မနက် (၁၁:၅၀) • ညနေ (၀၃:၅၀)</div>
+            <div class="session-radios">
+                <label><input type="radio" name="betSession" value="Morning" checked> ☀️ မနက်ပိုင်း</label>
+                <label><input type="radio" name="betSession" value="Evening"> 🌙 ညနေပိုင်း</label>
+            </div>
+        </div>
+
         <div class="sub-tabs">
             <div class="sub-tab active" id="tab2DSelect" onclick="switch2DTab('select')">ရွေးမယ်</div>
-            <div class="sub-tab" id="tab2DBet" onclick="switch2DTab('bet')">ထိုးမယ် (<span id="cart2DBadge">0</span>)</div>
+            <div class="sub-tab" id="tab2DQuick" onclick="switch2DTab('quick')">အမြန်ထိုး</div>
+            <div class="sub-tab" id="tab2DBet" onclick="switch2DTab('bet')">စာရင်း (<span id="cart2DBadge">0</span>)</div>
         </div>
+
+        <!-- 2D: ရွေးမယ် -->
         <div id="view-2d-select">
             <div class="grid-5" id="grid2D"></div>
             <div class="bottom-bar">
@@ -180,8 +199,20 @@
                 </div>
             </div>
         </div>
+
+        <!-- 2D: အမြန်ထိုး -->
+        <div id="view-2d-quick" class="hidden container">
+            <p style="font-size:13px; color:var(--muted); margin-top:0;">ဂဏန်းများကို ကော်မာ (,) သို့မဟုတ် Space ခြား၍ ရိုက်ထည့်ပါ (ဥပမာ- 12, 15, 89)</p>
+            <textarea id="quick2DText" class="w-input" rows="4" placeholder="12 15 89"></textarea>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <input type="number" id="quick2DAmt" class="w-input" placeholder="ငွေပမာဏ" value="100">
+                <button class="btn-add" onclick="addQuick2D()">+ စာရင်းထဲထည့်မည်</button>
+            </div>
+        </div>
+
+        <!-- 2D: စာရင်း (Cart) -->
         <div id="view-2d-bet" class="hidden">
-            <div style="padding:10px; height:60vh; overflow-y:auto;" id="cart2DList"></div>
+            <div style="padding:10px; height:50vh; overflow-y:auto;" id="cart2DList"></div>
             <div class="bottom-bar">
                 <button class="btn-gold" onclick="submit2D()">အတည်ပြုထိုးမယ်</button>
             </div>
@@ -195,16 +226,26 @@
             <div style="font-size:18px; font-weight:800;">3D ထိုးရန်</div>
             <div style="width:20px;"></div>
         </div>
-        <div style="padding:16px;">
-            <div style="display:grid; grid-template-columns: 1fr 1fr 70px; gap:6px; margin-bottom:10px;">
-                <input type="tel" id="direct3DNum" class="w-input" placeholder="ဂဏန်း (000)" maxlength="3">
-                <input type="number" id="direct3DAmt" class="w-input" placeholder="ငွေ" value="500">
-                <button class="btn-add" style="padding:8px;" onclick="addDirect3D()">+ ထည့်</button>
-            </div>
-            <div id="cart3DList" style="margin-top:20px;"></div>
+        
+        <div class="sub-tabs" style="grid-template-columns: 1fr 1fr;">
+            <div class="sub-tab active" id="tab3DQuick" onclick="switch3DTab('quick')">အမြန်ထိုး</div>
+            <div class="sub-tab" id="tab3DBet" onclick="switch3DTab('bet')">စာရင်း (<span id="cart3DBadge">0</span>)</div>
         </div>
-        <div class="bottom-bar">
-            <button class="btn-gold" onclick="submit3D()">အတည်ပြုထိုးမယ်</button>
+
+        <div id="view-3d-quick" class="container">
+            <p style="font-size:13px; color:var(--muted); margin-top:0;">၃ လုံးဂဏန်းများကို Space ခြား၍ ရိုက်ထည့်ပါ (ဥပမာ- 123 456)</p>
+            <textarea id="quick3DText" class="w-input" rows="4" placeholder="123 456"></textarea>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <input type="number" id="quick3DAmt" class="w-input" placeholder="ငွေပမာဏ" value="500">
+                <button class="btn-add" onclick="addQuick3D()">+ စာရင်းထဲထည့်မည်</button>
+            </div>
+        </div>
+
+        <div id="view-3d-bet" class="hidden">
+            <div style="padding:10px; height:50vh; overflow-y:auto;" id="cart3DList"></div>
+            <div class="bottom-bar">
+                <button class="btn-gold" onclick="submit3D()">အတည်ပြုထိုးမယ်</button>
+            </div>
         </div>
     </div>
 
@@ -321,7 +362,6 @@
             cBets.innerHTML = '<div style="text-align:center; color:#666;">Loading...</div>';
             cTrans.innerHTML = '<div style="text-align:center; color:#666;">Loading...</div>';
             
-            // Load Transactions (Deposit, Withdraw, Win)
             const histData = await fbGet(`users/${currentUser.phone}/history`);
             cTrans.innerHTML = '';
             if (histData) {
@@ -329,18 +369,12 @@
                 arr.forEach(h => {
                     let col = 'text-green'; let sign = '+';
                     if (h.type === 'Withdraw') { col = 'text-red'; sign = '-'; }
-                    cTrans.innerHTML += `
-                        <div class="history-item">
-                            <div class="history-top"><span>${h.desc}</span> <span class="${col}">${sign}${h.amount} Ks</span></div>
-                            <div class="history-time">${h.time}</div>
-                        </div>
-                    `;
+                    cTrans.innerHTML += `<div class="history-item"><div class="history-top"><span>${h.desc}</span> <span class="${col}">${sign}${h.amount} Ks</span></div><div class="history-time">${h.time}</div></div>`;
                 });
             } else {
                 cTrans.innerHTML = '<div style="text-align:center; color:#666; padding:20px;">မှတ်တမ်း မရှိသေးပါ။</div>';
             }
             
-            // Load Active Bets
             const b2 = await fbGet('bets_2d') || {};
             const b3 = await fbGet('bets_3d') || {};
             cBets.innerHTML = '';
@@ -351,13 +385,9 @@
                     let b = obj[k];
                     if (b.user_phone === currentUser.phone && b.status === "ACTIVE") {
                         hasActive = true;
+                        let sessionTag = b.session ? `(${b.session === 'Morning' ? 'မနက်' : 'ညနေ'})` : '';
                         let itemStr = Object.entries(b.items).map(([num, amt]) => `<span style="display:inline-block; background:#333; padding:2px 6px; border-radius:4px; margin:2px;">${num} - ${amt}</span>`).join('');
-                        cBets.innerHTML += `
-                            <div class="history-item">
-                                <div class="history-top"><span class="text-gold">${label} Ticket</span> <span>${b.raw_total} Ks</span></div>
-                                <div style="font-size:13px; margin:6px 0;">${itemStr}</div>
-                            </div>
-                        `;
+                        cBets.innerHTML += `<div class="history-item"><div class="history-top"><span class="text-gold">${label} ${sessionTag}</span> <span>${b.raw_total} Ks</span></div><div style="font-size:13px; margin:6px 0;">${itemStr}</div></div>`;
                     }
                 }
             };
@@ -408,12 +438,23 @@
 
         function open2DScreen() { goScreen('screen-2d'); syncFirebaseData(); }
         function open3DScreen() { goScreen('screen-3d'); syncFirebaseData(); }
+        
         function switch2DTab(t) {
             document.getElementById('tab2DSelect').classList.toggle('active', t === 'select');
+            document.getElementById('tab2DQuick').classList.toggle('active', t === 'quick');
             document.getElementById('tab2DBet').classList.toggle('active', t === 'bet');
             document.getElementById('view-2d-select').classList.toggle('hidden', t !== 'select');
+            document.getElementById('view-2d-quick').classList.toggle('hidden', t !== 'quick');
             document.getElementById('view-2d-bet').classList.toggle('hidden', t !== 'bet');
             if (t === 'bet') render2DCart();
+        }
+
+        function switch3DTab(t) {
+            document.getElementById('tab3DQuick').classList.toggle('active', t === 'quick');
+            document.getElementById('tab3DBet').classList.toggle('active', t === 'bet');
+            document.getElementById('view-3d-quick').classList.toggle('hidden', t !== 'quick');
+            document.getElementById('view-3d-bet').classList.toggle('hidden', t !== 'bet');
+            if (t === 'bet') render3DCart();
         }
 
         function render2DGrid() {
@@ -436,6 +477,7 @@
             document.getElementById('sel2DTotal').innerText = c * amt;
         }
         function clear2DSelection() { selected2D.clear(); render2DGrid(); update2DSummary(); }
+        
         function add2DGridToCart() {
             const amt = parseInt(document.getElementById('amt2DGrid').value);
             if (!selected2D.size || !amt) return;
@@ -445,6 +487,19 @@
             });
             clear2DSelection(); switch2DTab('bet');
         }
+
+        function addQuick2D() {
+            const text = document.getElementById('quick2DText').value;
+            const amt = parseInt(document.getElementById('quick2DAmt').value);
+            if (!text || !amt) return notify("ဂဏန်း နှင့် ငွေပမာဏ ထည့်ပါ။");
+            const matches = text.match(/\b\d{2}\b/g);
+            if (!matches) return notify("၂ လုံးဂဏန်းများ မှန်ကန်စွာ ထည့်ပါ။");
+            
+            matches.forEach(n => { if (!hotNumbers.includes(n)) cart2D.push({ num: n, amt }); });
+            document.getElementById('quick2DText').value = '';
+            switch2DTab('bet');
+        }
+
         function render2DCart() {
             const b = document.getElementById('cart2DList'); b.innerHTML = '';
             cart2D.forEach((i, idx) => b.innerHTML += `<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #333;"><span>${i.num}</span><span>${i.amt} Ks</span><span style="color:red;" onclick="cart2D.splice(${idx},1); render2DCart();">X</span></div>`);
@@ -452,27 +507,38 @@
         }
         async function submit2D() {
             if (!cart2D.length) return;
+            const session = document.querySelector('input[name="betSession"]:checked').value;
+            const sessionText = session === 'Morning' ? '☀️ မနက်ပိုင်း' : '🌙 ညနေပိုင်း';
+            
             let raw = 0; const items = {};
             cart2D.forEach(i => { raw += i.amt; items[i.num] = (items[i.num] || 0) + i.amt; });
             const net = raw - (raw * 0.08);
             if (currentUser.balance < net) return notify("လက်ကျန်ငွေ မလုံလောက်ပါ။");
             
             await fbPatch(`users/${currentUser.phone}`, { balance: currentUser.balance - net });
-            await fbPost('bets_2d', { user_phone: currentUser.phone, user_name: currentUser.name, items, raw_total: raw, net_paid: net, status: 'ACTIVE' });
+            await fbPost('bets_2d', { user_phone: currentUser.phone, user_name: currentUser.name, session, items, raw_total: raw, net_paid: net, status: 'ACTIVE' });
             
             let lines = ""; for (let n in items) lines += `${n} - ${items[n]}\n`;
-            await sendTgText(`🎰 **2D အသစ်**\nအမည်: ${currentUser.name}\n${lines}\nအမှန်ကျသင့်: ${net} Ks`);
+            await sendTgText(`🎰 **2D အသစ် (${sessionText})**\nအမည်: ${currentUser.name}\n${lines}\nအမှန်ကျသင့်: ${net} Ks`);
             cart2D = []; render2DCart(); notify("ထိုးပြီးပါပြီ။"); syncFirebaseData(); goScreen('screen-dashboard');
         }
 
-        function addDirect3D() {
-            const n = document.getElementById('direct3DNum').value;
-            const amt = parseInt(document.getElementById('direct3DAmt').value);
-            if (n.length === 3 && amt) { cart3D.push({ num: n, amt }); document.getElementById('direct3DNum').value = ''; render3DCart(); }
+        function addQuick3D() {
+            const text = document.getElementById('quick3DText').value;
+            const amt = parseInt(document.getElementById('quick3DAmt').value);
+            if (!text || !amt) return notify("ဂဏန်း နှင့် ငွေပမာဏ ထည့်ပါ။");
+            const matches = text.match(/\b\d{3}\b/g);
+            if (!matches) return notify("၃ လုံးဂဏန်းများ မှန်ကန်စွာ ထည့်ပါ။");
+            
+            matches.forEach(n => { cart3D.push({ num: n, amt }); });
+            document.getElementById('quick3DText').value = '';
+            switch3DTab('bet');
         }
+
         function render3DCart() {
             const b = document.getElementById('cart3DList'); b.innerHTML = '';
             cart3D.forEach((i, idx) => b.innerHTML += `<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #333;"><span>${i.num}</span><span>${i.amt} Ks</span><span style="color:red;" onclick="cart3D.splice(${idx},1); render3DCart();">X</span></div>`);
+            document.getElementById('cart3DBadge').innerText = cart3D.length;
         }
         async function submit3D() {
             if (!cart3D.length) return;
