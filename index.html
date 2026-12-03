@@ -18,21 +18,12 @@
         .field-group { background: var(--bg-input); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
         .field-group:focus-within { border-color: var(--gold); }
         .field-group input { background: transparent; border: none; color: #fff; font-size: 15px; width: 100%; outline: none; }
-        .eye-btn { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0; }
         .btn-gold { background-color: var(--gold); color: #121210; border: none; border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 800; width: 100%; cursor: pointer; }
-        .btn-gold:disabled { opacity: 0.6; }
-        .switch-text { text-align: center; margin-top: 26px; font-size: 14px; color: var(--muted); cursor: pointer; }
-        .switch-text span { color: var(--gold); font-weight: 700; }
-
+        
         .top-header { background: var(--bg-card); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; }
-        .brand-name { font-size: 19px; font-weight: 800; color: var(--gold); }
         .bal-pill { font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 20px; background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(212,163,72,0.4); cursor: pointer; }
-        
         .container { padding: 16px; max-width: 480px; margin: 0 auto; padding-bottom: 90px; }
-        .welcome-strip { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
         .game-card { background: linear-gradient(145deg, #211f1a 0%, #171613 100%); border: 1.5px solid var(--border); border-radius: 18px; padding: 22px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-        .game-icon { width: 54px; height: 54px; border-radius: 15px; background: var(--gold-dim); border: 1px solid rgba(212,163,72,0.4); display: flex; align-items: center; justify-content: center; font-size: 26px; }
-        
         .wallet-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px;}
         .wallet-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-main); padding: 5px; border-radius: 12px; margin-bottom: 14px; }
         .w-tab { padding: 10px; border: none; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
@@ -44,31 +35,41 @@
         .nav-item.active { color: var(--gold); }
 
         .game-top-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--bg-main); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; }
-        .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bg-main); border-bottom: 1px solid var(--border); }
-        .sub-tab { padding: 12px 5px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
-        .sub-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
         
-        .session-banner { background: var(--bg-card); padding: 10px 16px; border-bottom: 1px solid var(--border); }
-        .close-alert { color: var(--red); font-size: 12px; font-weight: 800; text-align: center; margin-bottom: 10px; }
-        .session-radios { display: flex; justify-content: center; gap: 15px; font-size: 14px; font-weight: 700; }
-        .session-radios label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        /* Advanced Game UI */
+        .session-banner { background: var(--bg-card); padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; }
+        .tab-bar { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-main); border-bottom: 1px solid var(--border); }
+        .tab-btn { padding: 14px; text-align: center; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+        
+        .sub-filter { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; background: var(--bg-main); }
+        .sub-filter::-webkit-scrollbar { display: none; }
+        .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-card); color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .filter-btn.active { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
 
-        .grid-5 { padding: 12px; padding-bottom: 120px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-        .num-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 2px 9px 2px; text-align: center; font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; }
-        .num-cell.selected { background: var(--gold); color: #121210; border-color: #fde68a; }
-        .num-cell.hot { opacity: 0.4; border-color: var(--red); }
-        .limit-bar { height: 2.5px; background: var(--green); border-radius: 2px; margin: 9px 10px 0 10px; }
-        .num-cell.selected .limit-bar { background: #121210; }
-        
-        .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); border-top: 1px solid var(--border); padding: 10px 12px 14px 12px; z-index: 30; }
-        .btn-r { background: var(--bg-input); border: 1px solid var(--border); color: #fff; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .grid-pad { padding: 0 16px 120px 16px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+        .n-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 0; text-align: center; font-size: 16px; font-weight: 700; color: #fff; cursor: pointer; }
+        .n-cell.selected { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
+        .n-cell.hot { opacity: 0.3; border-color: var(--red); pointer-events: none; }
+
+        .q-group { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 12px 16px; }
+        .q-title { color: var(--gold); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+        .q-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .q-btn { background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 0; text-align: center; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; }
+        .q-btn:active { background: var(--gold); color: #000; }
+
+        .cart-item { display: grid; grid-template-columns: 2fr 3fr 1fr 1fr; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; }
+        .cart-total-bar { background: var(--bg-input); padding: 12px 16px; display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; color: var(--gold); }
+
+        .action-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); border-top: 1px solid var(--border); padding: 12px; z-index: 30; }
+        .action-row { display: grid; grid-template-columns: 46px 1fr 1fr; gap: 8px; }
+        .btn-r { background: var(--bg-input); border: 1px solid var(--border); color: #fff; border-radius: 8px; font-weight: 800; cursor: pointer; display:flex; align-items:center; justify-content:center; }
         .btn-r.active { background: var(--gold); color: #121210; border-color: var(--gold); }
-        .amt-input { background: var(--bg-input); border: 1px solid var(--border); color: #fff; border-radius: 10px; text-align: center; font-weight: 700; width: 100%; outline: none; }
-        .btn-add { background: var(--gold); color: #121210; border: none; border-radius: 10px; font-weight: 800; padding: 11px; cursor: pointer; width: 100%; }
+        .amt-inp { background: var(--bg-input); border: 1px solid var(--border); color: #fff; border-radius: 8px; text-align: center; font-weight: 700; outline: none; }
+        .btn-add { background: var(--gold); color: #121210; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; }
+        .del-btn { color: var(--red); text-align: right; cursor: pointer; font-size: 18px; }
 
         .history-item { background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
-        .history-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
-        .history-time { font-size: 11px; color: var(--muted); }
         .text-green { color: var(--green); }
         .text-red { color: var(--red); }
         .text-gold { color: var(--gold); }
@@ -76,69 +77,64 @@
 </head>
 <body>
 
+    <!-- AUTH SCREENS -->
     <div id="screen-login" class="auth-wrapper">
         <div class="brand-badge">👑 2D HTET GYI VIP</div>
         <h1 class="auth-title">2D Htet Gyi မှ ကြိုဆိုပါတယ်</h1>
-        <p class="auth-subtitle">ကံစမ်းမှုစတင်ရန် သင့်အကောင့်ဖြင့် ဝင်ရောက်ပါ</p>
-        <div class="field-group"><span>👤</span><input type="text" id="loginIdentifier" placeholder="ဖုန်း / အမည်"></div>
-        <div class="field-group"><span>🔒</span><input type="password" id="loginPassword" placeholder="လျှို့ဝှက်နံပါတ်"><button class="eye-btn" onclick="togglePass('loginPassword')">👁️</button></div>
-        <button class="btn-gold" id="btnLogin" onclick="handleLogin()">ဝင်မယ်</button>
+        <div class="field-group"><input type="text" id="loginIdentifier" placeholder="ဖုန်း / အမည်"></div>
+        <div class="field-group"><input type="password" id="loginPassword" placeholder="လျှို့ဝှက်နံပါတ်"></div>
+        <button class="btn-gold" onclick="handleLogin()">ဝင်မယ်</button>
         <div class="switch-text" onclick="goScreen('screen-register')">အကောင့်မရှိသေးဘူးလား? <span>စာရင်းသွင်းမယ်</span></div>
     </div>
 
     <div id="screen-register" class="hidden auth-wrapper" style="justify-content:flex-start; padding-top:40px;">
         <h1 class="auth-title">2D Htet Gyi နဲ့ လက်တွဲမယ်</h1>
-        <div class="field-group"><span>👤</span><input type="text" id="regName" placeholder="အမည်"></div>
-        <div class="field-group"><span>📞</span><input type="tel" id="regPhone" placeholder="ဖုန်းနံပါတ်"></div>
-        <div class="field-group"><span>🔒</span><input type="password" id="regPass" placeholder="လျှို့ဝှက်နံပါတ်"></div>
-        <button class="btn-gold" id="btnRegister" onclick="handleRegister()">အကောင့်ဖွင့်မယ်</button>
+        <div class="field-group"><input type="text" id="regName" placeholder="အမည်"></div>
+        <div class="field-group"><input type="tel" id="regPhone" placeholder="ဖုန်းနံပါတ်"></div>
+        <div class="field-group"><input type="password" id="regPass" placeholder="လျှို့ဝှက်နံပါတ်"></div>
+        <button class="btn-gold" onclick="handleRegister()">အကောင့်ဖွင့်မယ်</button>
         <div class="switch-text" onclick="goScreen('screen-login')">အကောင့်ရှိပြီးသားလား? <span>ဝင်မယ်</span></div>
     </div>
 
+    <!-- MAIN DASHBOARD -->
     <div id="screen-dashboard" class="hidden">
         <div class="top-header">
-            <div class="brand-name">👑 2D Htet Gyi</div>
+            <div style="font-size:19px; font-weight:800; color:var(--gold);">👑 2D Htet Gyi</div>
             <div class="bal-pill" onclick="syncFirebaseData()">💰 <span id="headerBalance">0</span> Ks ↻</div>
         </div>
 
-        <!-- HOME PAGE -->
         <div id="page-home" class="container">
-            <div class="welcome-strip">
+            <div style="background:var(--bg-card); border-radius:14px; padding:14px 16px; margin-bottom:16px; display:flex; justify-content:space-between;">
                 <div><div style="font-size:12px; color:var(--muted);">မင်္ဂလာပါ</div><div id="homeUserName" style="font-size:16px; font-weight:700;">Player</div></div>
                 <div style="text-align:right;"><div style="font-size:11px; color:var(--muted);">အခြေအနေ</div><div id="marketStatusText" style="font-size:13px; font-weight:800; color:var(--green);">🟢 ဖွင့်ထားသည်</div></div>
             </div>
-            <div class="game-card" onclick="open2DScreen()">
-                <div style="display:flex; align-items:center; gap:16px;"><div class="game-icon">🎰</div><div><h2 style="margin:0; font-size:20px;">2D ထိုးရန်</h2><p style="margin:0; font-size:13px; color:var(--gold);">80x • Com 8%</p></div></div>
+            <div class="game-card" onclick="openGame('2D')">
+                <div style="display:flex; gap:16px;"><div style="font-size:30px;">🎰</div><div><h2 style="margin:0; font-size:20px;">2D ထိုးရန်</h2><p style="margin:0; font-size:13px; color:var(--gold);">80x • Com 8%</p></div></div>
                 <div style="color:var(--gold); font-size:24px;">➔</div>
             </div>
-            <div class="game-card" onclick="open3DScreen()">
-                <div style="display:flex; align-items:center; gap:16px;"><div class="game-icon">🎲</div><div><h2 style="margin:0; font-size:20px;">3D ထိုးရန်</h2><p style="margin:0; font-size:13px; color:var(--gold);">550x • Com 15%</p></div></div>
+            <div class="game-card" onclick="openGame('3D')">
+                <div style="display:flex; gap:16px;"><div style="font-size:30px;">🎲</div><div><h2 style="margin:0; font-size:20px;">3D ထိုးရန်</h2><p style="margin:0; font-size:13px; color:var(--gold);">550x • Com 15%</p></div></div>
                 <div style="color:var(--gold); font-size:24px;">➔</div>
             </div>
         </div>
         
-        <!-- HISTORY PAGE -->
         <div id="page-history" class="container hidden">
             <div class="wallet-tabs">
                 <button class="w-tab active" id="tabHistBets" onclick="switchHistTab('bets')">ထိုးထားသောဂဏန်း</button>
                 <button class="w-tab" id="tabHistTrans" onclick="switchHistTab('trans')">ငွေသွင်း/ထုတ်</button>
             </div>
-            <div id="histBetsContainer"></div>
-            <div id="histTransContainer" class="hidden"></div>
+            <div id="histBetsContainer"></div><div id="histTransContainer" class="hidden"></div>
         </div>
 
-        <!-- ACCOUNT PAGE -->
         <div id="page-account" class="container hidden">
             <div class="wallet-card">
                 <div class="wallet-tabs">
-                    <button class="w-tab active" id="tabDeposit" onclick="switchWalletMode('deposit')">📥 ငွေသွင်းမည်</button>
-                    <button class="w-tab" id="tabWithdraw" onclick="switchWalletMode('withdraw')">📤 ငွေထုတ်မည်</button>
+                    <button class="w-tab active" id="tabDeposit" onclick="switchWalletMode('deposit')">📥 သွင်းမည်</button>
+                    <button class="w-tab" id="tabWithdraw" onclick="switchWalletMode('withdraw')">📤 ထုတ်မည်</button>
                 </div>
                 <select id="payMethod" class="w-input"><option value="KPay">KBZ Pay</option><option value="WavePay">Wave Pay</option></select>
                 <div id="depositInfoBox" style="background:var(--gold-dim); border:1px dashed var(--gold); border-radius:12px; padding:12px; margin-bottom:12px;">
-                    <div style="font-size:11px; color:var(--gold);">ငွေလွှဲရန် အကောင့်</div>
-                    <div style="font-size:17px; font-weight:800; margin:2px 0;">09688022655</div>
-                    <div style="font-size:12px;">အမည် - <b>htet wai yan</b></div>
+                    <div style="font-size:11px; color:var(--gold);">ငွေလွှဲရန် အကောင့်</div><div style="font-size:17px; font-weight:800; margin:2px 0;">09688022655</div><div style="font-size:12px;">အမည် - <b>htet wai yan</b></div>
                 </div>
                 <input type="number" id="walletAmount" class="w-input" placeholder="ငွေပမာဏ">
                 <div id="depositFields">
@@ -149,7 +145,7 @@
                     <input type="text" id="withdrawAccName" class="w-input" placeholder="အကောင့်အမည်">
                     <input type="tel" id="withdrawPhone" class="w-input" placeholder="ဖုန်းနံပါတ်">
                 </div>
-                <button class="btn-gold" id="btnSubmitWallet" onclick="submitWalletRequest()">🚀 တင်မည်</button>
+                <button class="btn-gold" onclick="submitWalletRequest()">🚀 တင်မည်</button>
             </div>
             <button class="btn-gold" style="background:var(--bg-input); color:var(--red);" onclick="handleLogout()">ထွက်မည်</button>
         </div>
@@ -161,90 +157,76 @@
         </div>
     </div>
 
-    <!-- 2D Screen -->
-    <div id="screen-2d" class="hidden">
+    <!-- 2D / 3D GAME SCREEN -->
+    <div id="screen-game" class="hidden">
         <div class="game-top-bar">
-            <button style="background:none; border:none; color:#fff; font-size:20px;" onclick="goScreen('screen-dashboard')">←</button>
-            <div style="font-size:18px; font-weight:800;">2D ထိုးရန်</div>
+            <button style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer;" onclick="goScreen('screen-dashboard')">←</button>
+            <div id="gameTitle" style="font-size:18px; font-weight:800;">2D ထိုးရန်</div>
             <div style="width:20px;"></div>
         </div>
         
-        <!-- Session Banner (2D) -->
-        <div class="session-banner">
-            <div class="close-alert">⏱️ ပိတ်ချိန် - မနက် (၁၁:၅၀) • ညနေ (၀၃:၅၀)</div>
-            <div class="session-radios">
-                <label><input type="radio" name="betSession" value="Morning" checked> ☀️ မနက်ပိုင်း</label>
-                <label><input type="radio" name="betSession" value="Evening"> 🌙 ညနေပိုင်း</label>
+        <div class="session-banner" id="sessionBanner">
+            <div style="color:var(--muted);">ပိတ်ချိန်: 11:50 AM / 03:50 PM</div>
+            <div style="display:flex; gap:10px;">
+                <label><input type="radio" name="bSession" value="Morning" checked> မနက်</label>
+                <label><input type="radio" name="bSession" value="Evening"> ညနေ</label>
             </div>
         </div>
 
-        <div class="sub-tabs">
-            <div class="sub-tab active" id="tab2DSelect" onclick="switch2DTab('select')">ရွေးမယ်</div>
-            <div class="sub-tab" id="tab2DQuick" onclick="switch2DTab('quick')">အမြန်ထိုး</div>
-            <div class="sub-tab" id="tab2DBet" onclick="switch2DTab('bet')">စာရင်း (<span id="cart2DBadge">0</span>)</div>
+        <div class="tab-bar">
+            <div class="tab-btn active" id="tabSelect" onclick="switchGameTab('select')">ရွေးမယ်</div>
+            <div class="tab-btn" id="tabCart" onclick="switchGameTab('cart')">ထိုးမယ် (<span id="cartBadge">0</span>)</div>
         </div>
 
-        <!-- 2D: ရွေးမယ် -->
-        <div id="view-2d-select">
-            <div class="grid-5" id="grid2D"></div>
-            <div class="bottom-bar">
-                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px;">
-                    <span>ရွေးထား: <b id="sel2DCount">0</b></span><span style="color:var(--gold);">Total: <b id="sel2DTotal">0</b></span>
-                    <span style="color:var(--red);" onclick="clear2DSelection()">ဖျက်</span>
+        <!-- SELECT VIEW -->
+        <div id="view-select">
+            <div class="sub-filter" id="filter2D">
+                <div class="filter-btn active" id="f2-grid" onclick="switch2DFilter('grid')">ဂဏန်းစဉ်</div>
+                <div class="filter-btn" id="f2-quick" onclick="switch2DFilter('quick')">အမြန်ရွေး</div>
+            </div>
+            
+            <div class="sub-filter hidden" id="filter3D">
+                <!-- Auto generated 3D hundreds -->
+            </div>
+
+            <!-- NUMBER GRID -->
+            <div id="view-grid" class="grid-pad"></div>
+
+            <!-- QUICK PICK (2D Only) -->
+            <div id="view-quick" class="hidden" style="padding-bottom:120px;">
+                <div class="q-group"><div class="q-title">ပတ်သီး</div><div class="q-grid" id="qp-pad"></div></div>
+                <div class="q-group"><div class="q-title">ထိပ်စီး</div><div class="q-grid" id="qp-hteik"></div></div>
+                <div class="q-group"><div class="q-title">နောက်ပိတ်</div><div class="q-grid" id="qp-peik"></div></div>
+                <div class="q-group"><div class="q-title">ဘရိတ်</div><div class="q-grid" id="qp-break"></div></div>
+                <div class="q-group"><div class="q-title">အထူး</div><div class="q-grid" id="qp-special"></div></div>
+            </div>
+
+            <div class="action-bar">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+                    <span style="color:var(--muted);">ရွေးထား: <b id="selCount" style="color:#fff;">0</b></span>
+                    <span style="color:var(--red); cursor:pointer;" onclick="clearSelection()">Clear ဖျက်မည်</span>
                 </div>
-                <div style="display:grid; grid-template-columns: 46px 1.2fr 1fr; gap:8px;">
-                    <button class="btn-r" id="btn2DR" onclick="toggle2DR()">R</button>
-                    <input type="number" class="amt-input" id="amt2DGrid" value="100" min="100" oninput="update2DSummary()">
-                    <button class="btn-add" onclick="add2DGridToCart()">ထည့်မည်</button>
+                <div class="action-row">
+                    <button class="btn-r" id="btnR" onclick="toggleR()">R</button>
+                    <input type="number" class="amt-inp" id="inputAmt" value="100" min="100">
+                    <button class="btn-add" onclick="addToCart()">ထည့်မည်</button>
                 </div>
             </div>
         </div>
 
-        <!-- 2D: အမြန်ထိုး -->
-        <div id="view-2d-quick" class="hidden container">
-            <p style="font-size:13px; color:var(--muted); margin-top:0;">ဂဏန်းများကို ကော်မာ (,) သို့မဟုတ် Space ခြား၍ ရိုက်ထည့်ပါ (ဥပမာ- 12, 15, 89)</p>
-            <textarea id="quick2DText" class="w-input" rows="4" placeholder="12 15 89"></textarea>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                <input type="number" id="quick2DAmt" class="w-input" placeholder="ငွေပမာဏ" value="100">
-                <button class="btn-add" onclick="addQuick2D()">+ စာရင်းထဲထည့်မည်</button>
+        <!-- CART VIEW -->
+        <div id="view-cart" class="hidden">
+            <div style="display:flex; padding:10px 16px; color:var(--muted); font-size:12px; border-bottom:1px solid var(--border);">
+                <div style="flex:2;">Number</div><div style="flex:3;">Amount</div><div style="flex:1;">R</div><div style="flex:1; text-align:right;">Del</div>
             </div>
-        </div>
-
-        <!-- 2D: စာရင်း (Cart) -->
-        <div id="view-2d-bet" class="hidden">
-            <div style="padding:10px; height:50vh; overflow-y:auto;" id="cart2DList"></div>
-            <div class="bottom-bar">
-                <button class="btn-gold" onclick="submit2D()">အတည်ပြုထိုးမယ်</button>
+            <div id="cartList" style="height:calc(100vh - 280px); overflow-y:auto;"></div>
+            <div class="cart-total-bar">
+                <div>Total: <span id="cartTotalNums">0</span> nums</div>
+                <div id="cartTotalAmt">0 credits</div>
             </div>
-        </div>
-    </div>
-
-    <!-- 3D Screen -->
-    <div id="screen-3d" class="hidden">
-        <div class="game-top-bar">
-            <button style="background:none; border:none; color:#fff; font-size:20px;" onclick="goScreen('screen-dashboard')">←</button>
-            <div style="font-size:18px; font-weight:800;">3D ထိုးရန်</div>
-            <div style="width:20px;"></div>
-        </div>
-        
-        <div class="sub-tabs" style="grid-template-columns: 1fr 1fr;">
-            <div class="sub-tab active" id="tab3DQuick" onclick="switch3DTab('quick')">အမြန်ထိုး</div>
-            <div class="sub-tab" id="tab3DBet" onclick="switch3DTab('bet')">စာရင်း (<span id="cart3DBadge">0</span>)</div>
-        </div>
-
-        <div id="view-3d-quick" class="container">
-            <p style="font-size:13px; color:var(--muted); margin-top:0;">၃ လုံးဂဏန်းများကို Space ခြား၍ ရိုက်ထည့်ပါ (ဥပမာ- 123 456)</p>
-            <textarea id="quick3DText" class="w-input" rows="4" placeholder="123 456"></textarea>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                <input type="number" id="quick3DAmt" class="w-input" placeholder="ငွေပမာဏ" value="500">
-                <button class="btn-add" onclick="addQuick3D()">+ စာရင်းထဲထည့်မည်</button>
-            </div>
-        </div>
-
-        <div id="view-3d-bet" class="hidden">
-            <div style="padding:10px; height:50vh; overflow-y:auto;" id="cart3DList"></div>
-            <div class="bottom-bar">
-                <button class="btn-gold" onclick="submit3D()">အတည်ပြုထိုးမယ်</button>
+            <div class="action-bar" style="display:flex; gap:10px;">
+                <button class="btn-gold" style="background:var(--bg-input); color:#fff;" onclick="clearCart()">အကုန်ဖျက်</button>
+                <button class="btn-gold" onclick="submitCart()">အတည်ပြုထိုးမယ်</button>
             </div>
         </div>
     </div>
@@ -255,304 +237,229 @@
         const ADMIN_ID = "7102568821";
         
         let currentUser = JSON.parse(localStorage.getItem('power2d_session') || "null");
-        let isMarketOpen = true;
-        let hotNumbers = [];
-        let cart2D = [], cart3D = [];
-        let selected2D = new Set(), is2DRMode = false;
+        let isMarketOpen = true, hotNumbers = [];
+        let curGame = '2D', cart = [], selected = new Set(), isR = false;
 
-        window.onload = async () => {
-            render2DGrid();
-            if (currentUser) await enterDashboard(currentUser);
-        };
+        window.onload = async () => { if (currentUser) await enterDashboard(currentUser); };
 
         function notify(msg) { alert(msg); }
-        function goScreen(id) {
-            ['screen-login', 'screen-register', 'screen-dashboard', 'screen-2d', 'screen-3d'].forEach(s => document.getElementById(s).classList.add('hidden'));
-            document.getElementById(id).classList.remove('hidden');
-        }
-        function togglePass(id) { const el = document.getElementById(id); el.type = el.type === 'password' ? 'text' : 'password'; }
-
+        function goScreen(id) { ['screen-login', 'screen-register', 'screen-dashboard', 'screen-game'].forEach(s => document.getElementById(s).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
         async function fbGet(path) { try { return await (await fetch(`${FIREBASE_DB_URL}/${path}.json`)).json(); } catch { return null; } }
-        async function fbPut(path, data) { try { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "PUT", body: JSON.stringify(data) })).ok; } catch { return false; } }
-        async function fbPatch(path, data) { try { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "PATCH", body: JSON.stringify(data) })).ok; } catch { return false; } }
-        async function fbPost(path, data) { try { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "POST", body: JSON.stringify(data) })).ok; } catch { return false; } }
-        async function sendTgText(text, replyMarkup=null) { 
-            try { 
-                const payload = { chat_id: ADMIN_ID, text, parse_mode: "Markdown" };
-                if (replyMarkup) payload.reply_markup = replyMarkup;
-                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); 
-            } catch {} 
-        }
-
-        async function syncFirebaseData() {
-            if (!currentUser) return;
-            const userData = await fbGet(`users/${currentUser.phone}`);
-            if (userData) {
-                currentUser.balance = userData.balance || 0;
-                localStorage.setItem('power2d_session', JSON.stringify(currentUser));
-                document.getElementById('headerBalance').innerText = currentUser.balance.toLocaleString();
-            }
-            const settings = await fbGet('settings');
-            if (settings) {
-                isMarketOpen = settings.is_open !== false;
-                hotNumbers = settings.hot_numbers ? String(settings.hot_numbers).split(',').map(s => s.trim()) : [];
-            }
-            document.getElementById('marketStatusText').innerText = isMarketOpen ? "🟢 ဖွင့်ထားသည်" : "🔴 ပိတ်ထားသည်";
-        }
-
-        async function handleRegister() {
-            const name = document.getElementById('regName').value.trim();
-            const phone = document.getElementById('regPhone').value.trim();
-            const pass = document.getElementById('regPass').value;
-            if (!name || !phone || !pass) return notify("အချက်အလက်ပြည့်စုံစွာ ဖြည့်ပါ။");
-            const existing = await fbGet(`users/${phone}`);
-            if (existing) return notify("ဖုန်းနံပါတ် အသုံးပြုပြီးသားပါ။");
-            const newUser = { name, phone, pass, balance: 0, created_at: Date.now() };
-            if (await fbPut(`users/${phone}`, newUser)) {
-                localStorage.setItem('power2d_session', JSON.stringify(newUser));
-                currentUser = newUser;
-                await sendTgText(`🆕 **အကောင့်သစ်**\nအမည်: ${name}\nဖုန်း: ${phone}`);
-                enterDashboard(newUser);
-            } else notify("Network Error");
-        }
+        async function fbPut(path, data) { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "PUT", body: JSON.stringify(data) })).ok; }
+        async function fbPatch(path, data) { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "PATCH", body: JSON.stringify(data) })).ok; }
+        async function fbPost(path, data) { return (await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "POST", body: JSON.stringify(data) })).ok; }
+        async function sendTg(text) { fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: ADMIN_ID, text, parse_mode: "Markdown" }) }); }
 
         async function handleLogin() {
-            const idf = document.getElementById('loginIdentifier').value.trim();
-            const pass = document.getElementById('loginPassword').value;
+            const idf = document.getElementById('loginIdentifier').value.trim(), pass = document.getElementById('loginPassword').value;
             if (!idf || !pass) return notify("ဖြည့်ပါ။");
             const u = await fbGet(`users/${idf}`);
-            if (u && u.pass === pass) {
-                localStorage.setItem('power2d_session', JSON.stringify(u));
-                currentUser = u;
-                enterDashboard(u);
-            } else notify("မှားယွင်းနေပါသည်။");
+            if (u && u.pass === pass) { localStorage.setItem('power2d_session', JSON.stringify(u)); currentUser = u; enterDashboard(u); } else notify("မှားယွင်းနေပါသည်။");
         }
-
+        async function handleRegister() {
+            const name = document.getElementById('regName').value.trim(), phone = document.getElementById('regPhone').value.trim(), pass = document.getElementById('regPass').value;
+            if (!name || !phone || !pass) return notify("ပြည့်စုံစွာ ဖြည့်ပါ။");
+            if (await fbGet(`users/${phone}`)) return notify("အသုံးပြုပြီးသားပါ။");
+            const nu = { name, phone, pass, balance: 0 };
+            if (await fbPut(`users/${phone}`, nu)) { localStorage.setItem('power2d_session', JSON.stringify(nu)); currentUser = nu; sendTg(`🆕 အကောင့်သစ်: ${name} (${phone})`); enterDashboard(nu); }
+        }
         function handleLogout() { localStorage.removeItem('power2d_session'); currentUser = null; goScreen('screen-login'); }
 
-        async function enterDashboard(u) {
-            document.getElementById('homeUserName').innerText = u.name;
-            goScreen('screen-dashboard');
-            await syncFirebaseData();
+        async function syncFirebaseData() {
+            if(!currentUser) return;
+            const u = await fbGet(`users/${currentUser.phone}`);
+            if(u) { currentUser.balance = u.balance || 0; localStorage.setItem('power2d_session', JSON.stringify(currentUser)); document.getElementById('headerBalance').innerText = currentUser.balance.toLocaleString(); }
+            const s = await fbGet('settings');
+            if(s) { isMarketOpen = s.is_open !== false; hotNumbers = s.hot_numbers ? String(s.hot_numbers).split(',').map(x=>x.trim()) : []; }
+            document.getElementById('marketStatusText').innerText = isMarketOpen ? "🟢 ဖွင့်ထားသည်" : "🔴 ပိတ်ထားသည်";
         }
+        async function enterDashboard(u) { document.getElementById('homeUserName').innerText = u.name; goScreen('screen-dashboard'); await syncFirebaseData(); }
 
+        // DASHBOARD NAV
         function switchDashPage(p) {
-            document.getElementById('page-home').classList.toggle('hidden', p !== 'home');
-            document.getElementById('page-history').classList.toggle('hidden', p !== 'history');
-            document.getElementById('page-account').classList.toggle('hidden', p !== 'account');
-            
-            document.getElementById('navHome').classList.toggle('active', p === 'home');
-            document.getElementById('navHistory').classList.toggle('active', p === 'history');
-            document.getElementById('navAccount').classList.toggle('active', p === 'account');
-            
-            if (p === 'history') loadHistory();
+            ['home','history','account'].forEach(x => { document.getElementById(`page-${x}`).classList.toggle('hidden', x!==p); document.getElementById(`nav${x.charAt(0).toUpperCase()+x.slice(1)}`).classList.toggle('active', x===p); });
+            if(p==='history') loadHistory();
         }
-
         function switchHistTab(t) {
-            document.getElementById('tabHistBets').classList.toggle('active', t === 'bets');
-            document.getElementById('tabHistTrans').classList.toggle('active', t === 'trans');
-            document.getElementById('histBetsContainer').classList.toggle('hidden', t !== 'bets');
-            document.getElementById('histTransContainer').classList.toggle('hidden', t !== 'trans');
+            document.getElementById('tabHistBets').classList.toggle('active', t==='bets'); document.getElementById('tabHistTrans').classList.toggle('active', t==='trans');
+            document.getElementById('histBetsContainer').classList.toggle('hidden', t!=='bets'); document.getElementById('histTransContainer').classList.toggle('hidden', t!=='trans');
         }
-
         async function loadHistory() {
-            if (!currentUser) return;
-            const cBets = document.getElementById('histBetsContainer');
-            const cTrans = document.getElementById('histTransContainer');
-            cBets.innerHTML = '<div style="text-align:center; color:#666;">Loading...</div>';
-            cTrans.innerHTML = '<div style="text-align:center; color:#666;">Loading...</div>';
+            document.getElementById('histTransContainer').innerHTML = ''; document.getElementById('histBetsContainer').innerHTML = '';
+            const hData = await fbGet(`users/${currentUser.phone}/history`);
+            if(hData) Object.values(hData).reverse().forEach(h => document.getElementById('histTransContainer').innerHTML += `<div class="history-item"><div class="history-top"><span>${h.desc}</span><span class="${h.type==='Withdraw'?'text-red':'text-green'}">${h.amount} Ks</span></div><div class="history-time">${h.time}</div></div>`);
             
-            const histData = await fbGet(`users/${currentUser.phone}/history`);
-            cTrans.innerHTML = '';
-            if (histData) {
-                const arr = Object.values(histData).reverse();
-                arr.forEach(h => {
-                    let col = 'text-green'; let sign = '+';
-                    if (h.type === 'Withdraw') { col = 'text-red'; sign = '-'; }
-                    cTrans.innerHTML += `<div class="history-item"><div class="history-top"><span>${h.desc}</span> <span class="${col}">${sign}${h.amount} Ks</span></div><div class="history-time">${h.time}</div></div>`;
-                });
-            } else {
-                cTrans.innerHTML = '<div style="text-align:center; color:#666; padding:20px;">မှတ်တမ်း မရှိသေးပါ။</div>';
-            }
-            
-            const b2 = await fbGet('bets_2d') || {};
-            const b3 = await fbGet('bets_3d') || {};
-            cBets.innerHTML = '';
-            let hasActive = false;
-            
-            const renderBets = (obj, label) => {
-                for (let k in obj) {
-                    let b = obj[k];
-                    if (b.user_phone === currentUser.phone && b.status === "ACTIVE") {
-                        hasActive = true;
-                        let sessionTag = b.session ? `(${b.session === 'Morning' ? 'မနက်' : 'ညနေ'})` : '';
-                        let itemStr = Object.entries(b.items).map(([num, amt]) => `<span style="display:inline-block; background:#333; padding:2px 6px; border-radius:4px; margin:2px;">${num} - ${amt}</span>`).join('');
-                        cBets.innerHTML += `<div class="history-item"><div class="history-top"><span class="text-gold">${label} ${sessionTag}</span> <span>${b.raw_total} Ks</span></div><div style="font-size:13px; margin:6px 0;">${itemStr}</div></div>`;
+            ['2d','3d'].forEach(async game => {
+                const bets = await fbGet(`bets_${game}`) || {};
+                for(let k in bets) {
+                    let b = bets[k];
+                    if(b.user_phone === currentUser.phone && b.status === "ACTIVE") {
+                        let iStr = Object.entries(b.items).map(([n, a]) => `<span style="background:#333; padding:2px 6px; border-radius:4px; margin:2px; display:inline-block;">${n} - ${a}</span>`).join('');
+                        document.getElementById('histBetsContainer').innerHTML += `<div class="history-item"><div class="history-top"><span class="text-gold">${game.toUpperCase()} Ticket</span><span>${b.raw_total} Ks</span></div><div style="font-size:13px; margin-top:5px;">${iStr}</div></div>`;
                     }
                 }
-            };
-            
-            renderBets(b2, '2D');
-            renderBets(b3, '3D');
-            if(!hasActive) cBets.innerHTML = '<div style="text-align:center; color:#666; padding:20px;">ယခုပွဲစဉ်အတွက် ထိုးထားသော ဂဏန်းမရှိပါ။ (ပေါက်ဂဏန်းထွက်ပြီးပါက ပျက်သွားပါမည်)</div>';
+            });
         }
-
+        
         let walletMode = 'deposit';
         function switchWalletMode(m) {
-            walletMode = m;
-            document.getElementById('tabDeposit').classList.toggle('active', m === 'deposit');
-            document.getElementById('tabWithdraw').classList.toggle('active', m === 'withdraw');
-            document.getElementById('depositFields').classList.toggle('hidden', m !== 'deposit');
-            document.getElementById('withdrawFields').classList.toggle('hidden', m !== 'withdraw');
+            walletMode = m; document.getElementById('tabDeposit').classList.toggle('active', m==='deposit'); document.getElementById('tabWithdraw').classList.toggle('active', m==='withdraw');
+            document.getElementById('depositFields').classList.toggle('hidden', m!=='deposit'); document.getElementById('withdrawFields').classList.toggle('hidden', m!=='withdraw');
         }
-
         async function submitWalletRequest() {
-            const amt = parseInt(document.getElementById('walletAmount').value);
-            if (!amt || amt < 1000) return notify("ငွေပမာဏ အနည်းဆုံး ၁,၀၀၀ ထည့်ပါ။");
-            
-            if (walletMode === 'withdraw') {
-                if (currentUser.balance < amt) return notify("လက်ကျန်ငွေ မလုံလောက်ပါ။");
-                const newBal = currentUser.balance - amt;
-                await fbPatch(`users/${currentUser.phone}`, { balance: newBal });
-                currentUser.balance = newBal;
-                
-                const keyboard = { inline_keyboard: [[{ text: "Approve", callback_data: `wd_ok_${currentUser.phone}_${amt}` }, { text: "Reject", callback_data: `wd_no_${currentUser.phone}_${amt}` }]] };
-                await sendTgText(`📤 **ငွေထုတ်**\nအမည်: ${currentUser.name}\nပမာဏ: ${amt} Ks\nအကောင့်: ${document.getElementById('withdrawAccName').value}\nဖုန်း: ${document.getElementById('withdrawPhone').value}`, keyboard);
-                
-                notify("ငွေထုတ်လွှာ တင်ပြီးပါပြီ။");
-                syncFirebaseData();
-                document.getElementById('walletAmount').value = '';
+            const amt = parseInt(document.getElementById('walletAmount').value); if(!amt || amt<1000) return notify("အနည်းဆုံး ၁၀၀၀ ကျပ်");
+            if(walletMode==='withdraw') {
+                if(currentUser.balance < amt) return notify("လက်ကျန်မလုံလောက်ပါ");
+                await fbPatch(`users/${currentUser.phone}`, {balance: currentUser.balance - amt});
+                sendTg(`📤 ငွေထုတ်\nအမည်: ${currentUser.name}\nပမာဏ: ${amt}\nဖုန်း: ${document.getElementById('withdrawPhone').value}`);
+                notify("တင်ပြီးပါပြီ"); syncFirebaseData();
             } else {
-                const ref = document.getElementById('depositTxRef').value;
-                const fInput = document.getElementById('receiptFile');
-                if (!ref || !fInput.files.length) return notify("ပြေစာနံပါတ် နှင့် ပုံထည့်ပါ။");
-                const fd = new FormData();
-                fd.append("chat_id", ADMIN_ID); fd.append("photo", fInput.files[0]);
-                fd.append("caption", `📥 **ငွေသွင်း**\nအမည်: ${currentUser.name}\nပမာဏ: ${amt} Ks\nပြေစာ: ${ref}`);
-                fd.append("reply_markup", JSON.stringify({ inline_keyboard: [[{ text: "Approve", callback_data: `dep_ok_${currentUser.phone}_${amt}` }, { text: "Reject", callback_data: `dep_no_${currentUser.phone}_${amt}` }]] }));
-                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd });
-                notify("ငွေသွင်းလွှာ တင်ပြီးပါပြီ။");
-                document.getElementById('walletAmount').value = '';
+                const ref = document.getElementById('depositTxRef').value, fInput = document.getElementById('receiptFile');
+                if(!ref || !fInput.files.length) return notify("ပြေစာနံပါတ်နှင့် ပုံထည့်ပါ");
+                const fd = new FormData(); fd.append("chat_id", ADMIN_ID); fd.append("photo", fInput.files[0]); fd.append("caption", `📥 ငွေသွင်း\nအမည်: ${currentUser.name}\nပမာဏ: ${amt}\nပြေစာ: ${ref}`);
+                fd.append("reply_markup", JSON.stringify({inline_keyboard:[[{text:"Approve",callback_data:`dep_ok_${currentUser.phone}_${amt}`},{text:"Reject",callback_data:`dep_no_${currentUser.phone}_${amt}`}]]}));
+                fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {method:"POST", body:fd}); notify("တင်ပြီးပါပြီ");
             }
         }
 
-        function open2DScreen() { goScreen('screen-2d'); syncFirebaseData(); }
-        function open3DScreen() { goScreen('screen-3d'); syncFirebaseData(); }
-        
-        function switch2DTab(t) {
-            document.getElementById('tab2DSelect').classList.toggle('active', t === 'select');
-            document.getElementById('tab2DQuick').classList.toggle('active', t === 'quick');
-            document.getElementById('tab2DBet').classList.toggle('active', t === 'bet');
-            document.getElementById('view-2d-select').classList.toggle('hidden', t !== 'select');
-            document.getElementById('view-2d-quick').classList.toggle('hidden', t !== 'quick');
-            document.getElementById('view-2d-bet').classList.toggle('hidden', t !== 'bet');
-            if (t === 'bet') render2DCart();
+        // GAME LOGIC (2D / 3D)
+        function openGame(type) {
+            curGame = type; cart = []; clearSelection();
+            document.getElementById('gameTitle').innerText = `${type} ထိုးရန်`;
+            document.getElementById('sessionBanner').classList.toggle('hidden', type==='3D');
+            document.getElementById('filter2D').classList.toggle('hidden', type==='3D');
+            document.getElementById('filter3D').classList.toggle('hidden', type==='2D');
+            document.getElementById('btnR').classList.toggle('hidden', type==='3D');
+            goScreen('screen-game'); switchGameTab('select');
+            
+            if(type==='2D') { switch2DFilter('grid'); buildQuickPick(); }
+            else { build3DFilter(); renderGrid(0, 99); }
+            updateCartBadge();
         }
 
-        function switch3DTab(t) {
-            document.getElementById('tab3DQuick').classList.toggle('active', t === 'quick');
-            document.getElementById('tab3DBet').classList.toggle('active', t === 'bet');
-            document.getElementById('view-3d-quick').classList.toggle('hidden', t !== 'quick');
-            document.getElementById('view-3d-bet').classList.toggle('hidden', t !== 'bet');
-            if (t === 'bet') render3DCart();
+        function switchGameTab(t) {
+            document.getElementById('tabSelect').classList.toggle('active', t==='select'); document.getElementById('tabCart').classList.toggle('active', t==='cart');
+            document.getElementById('view-select').classList.toggle('hidden', t!=='select'); document.getElementById('view-cart').classList.toggle('hidden', t!=='cart');
+            if(t==='cart') renderCart();
         }
 
-        function render2DGrid() {
-            const g = document.getElementById('grid2D'); g.innerHTML = '';
-            for (let i = 0; i < 100; i++) {
-                const n = String(i).padStart(2, '0');
-                const cell = document.createElement('div');
-                cell.className = 'num-cell' + (selected2D.has(n) ? ' selected' : '') + (hotNumbers.includes(n) ? ' hot' : '');
-                cell.innerHTML = n + '<div class="limit-bar"></div>';
-                cell.onclick = () => { if (!hotNumbers.includes(n)) { selected2D.has(n) ? selected2D.delete(n) : selected2D.add(n); render2DGrid(); update2DSummary(); } };
-                g.appendChild(cell);
+        function switch2DFilter(f) {
+            document.getElementById('f2-grid').classList.toggle('active', f==='grid'); document.getElementById('f2-quick').classList.toggle('active', f==='quick');
+            document.getElementById('view-grid').classList.toggle('hidden', f!=='grid'); document.getElementById('view-quick').classList.toggle('hidden', f!=='quick');
+            if(f==='grid') renderGrid(0, 99);
+        }
+
+        function build3DFilter() {
+            let html = "";
+            for(let i=0; i<10; i++) html += `<div class="filter-btn ${i===0?'active':''}" onclick="select3DGroup(${i}, this)">${i}00-${i}99</div>`;
+            document.getElementById('filter3D').innerHTML = html;
+        }
+        function select3DGroup(g, el) {
+            document.querySelectorAll('#filter3D .filter-btn').forEach(b => b.classList.remove('active')); el.classList.add('active');
+            renderGrid(g*100, (g*100)+99);
+        }
+
+        function renderGrid(start, end) {
+            let html = "";
+            for(let i=start; i<=end; i++) {
+                let n = String(i).padStart(curGame==='2D'?2:3, '0');
+                let css = 'n-cell' + (selected.has(n) ? ' selected' : '') + (hotNumbers.includes(n) ? ' hot' : '');
+                html += `<div class="${css}" onclick="toggleNum('${n}')">${n}</div>`;
             }
+            document.getElementById('view-grid').innerHTML = html;
         }
-        function toggle2DR() { is2DRMode = !is2DRMode; document.getElementById('btn2DR').classList.toggle('active', is2DRMode); update2DSummary(); }
-        function update2DSummary() {
-            const amt = parseInt(document.getElementById('amt2DGrid').value) || 0;
-            let c = 0;
-            selected2D.forEach(n => { c++; if (is2DRMode && n[0] !== n[1]) c++; });
-            document.getElementById('sel2DCount').innerText = c;
-            document.getElementById('sel2DTotal').innerText = c * amt;
+
+        function toggleNum(n) { if(hotNumbers.includes(n)) return; selected.has(n) ? selected.delete(n) : selected.add(n); document.getElementById('view-grid').innerHTML = ""; renderGrid(curGame==='2D'?0:Math.floor(n/100)*100, curGame==='2D'?99:Math.floor(n/100)*100+99); updateSelCount(); }
+        function toggleR() { isR = !isR; document.getElementById('btnR').classList.toggle('active', isR); }
+        function clearSelection() { selected.clear(); updateSelCount(); if(!document.getElementById('view-grid').classList.contains('hidden')) renderGrid(curGame==='2D'?0:0, curGame==='2D'?99:99); }
+        function updateSelCount() { document.getElementById('selCount').innerText = selected.size; }
+
+        // QUICK PICK BUILDER (2D Only)
+        function buildQuickPick() {
+            const makeBtns = (arr, type) => arr.map(x => `<div class="q-btn" onclick="applyQuick('${type}','${x.val}')">${x.label}</div>`).join('');
+            let d09 = Array.from({length:10}, (_,i)=>({label:`${i}`, val:i}));
+            document.getElementById('qp-pad').innerHTML = makeBtns(d09, 'pad');
+            document.getElementById('qp-hteik').innerHTML = makeBtns(d09, 'hteik');
+            document.getElementById('qp-peik').innerHTML = makeBtns(d09, 'peik');
+            document.getElementById('qp-break').innerHTML = makeBtns(d09, 'break');
+            
+            let sp = [ {label:'ပါဝါ', val:'power'}, {label:'နက္ခတ်', val:'natkhat'}, {label:'ညီကို', val:'nyiko'}, {label:'အပူး', val:'apu'}, {label:'မပူး', val:'mapu'}, {label:'စုံပူး', val:'sonpu'}, {label:'စုံစုံ', val:'sonson'}, {label:'မမ', val:'mama'}, {label:'စုံမ', val:'sonma'}, {label:'မစုံ', val:'mason'} ];
+            document.getElementById('qp-special').innerHTML = makeBtns(sp, 'special');
         }
-        function clear2DSelection() { selected2D.clear(); render2DGrid(); update2DSummary(); }
-        
-        function add2DGridToCart() {
-            const amt = parseInt(document.getElementById('amt2DGrid').value);
-            if (!selected2D.size || !amt) return;
-            selected2D.forEach(n => {
-                cart2D.push({ num: n, amt });
-                if (is2DRMode && n[0] !== n[1]) cart2D.push({ num: n[1]+n[0], amt });
+
+        function applyQuick(type, val) {
+            let nums = [];
+            if(type === 'pad') { for(let i=0; i<10; i++) { nums.push(`${val}${i}`); nums.push(`${i}${val}`); } }
+            else if(type === 'hteik') { for(let i=0; i<10; i++) nums.push(`${val}${i}`); }
+            else if(type === 'peik') { for(let i=0; i<10; i++) nums.push(`${i}${val}`); }
+            else if(type === 'break') { for(let i=0; i<10; i++) for(let j=0; j<10; j++) if((i+j)%10 == val) nums.push(`${i}${j}`); }
+            else if(type === 'special') {
+                const pairs = { 'power': ['05','50','16','61','27','72','38','83','49','94'], 'natkhat': ['07','70','18','81','24','42','35','53','69','96'], 'nyiko': ['01','10','12','21','23','32','34','43','45','54','56','65','67','76','78','87','89','98','90','09'], 'apu': ['00','11','22','33','44','55','66','77','88','99'], 'sonpu': ['00','22','44','66','88'] };
+                if(pairs[val]) nums = pairs[val];
+                else {
+                    for(let i=0; i<100; i++) {
+                        let n = i.toString().padStart(2,'0'), d1 = parseInt(n[0])%2, d2 = parseInt(n[1])%2;
+                        if(val==='mapu' && n[0]!==n[1]) nums.push(n);
+                        if(val==='sonson' && d1===0 && d2===0) nums.push(n);
+                        if(val==='mama' && d1===1 && d2===1) nums.push(n);
+                        if(val==='sonma' && d1===0 && d2===1) nums.push(n);
+                        if(val==='mason' && d1===1 && d2===0) nums.push(n);
+                    }
+                }
+            }
+            nums.forEach(n => { if(!hotNumbers.includes(n)) selected.add(n); });
+            updateSelCount(); notify(`ဂဏန်းများ ရွေးချယ်ပြီးပါပြီ။`);
+        }
+
+        // CART SYSTEM
+        function addToCart() {
+            let amt = parseInt(document.getElementById('inputAmt').value);
+            if(!selected.size || !amt) return;
+            selected.forEach(n => {
+                cart.push({ num: n, amt: amt, isR: false });
+                if(curGame==='2D' && isR && n[0]!==n[1]) cart.push({ num: n[1]+n[0], amt: amt, isR: true });
             });
-            clear2DSelection(); switch2DTab('bet');
+            clearSelection(); updateCartBadge(); switchGameTab('cart');
+        }
+        function updateCartBadge() { document.getElementById('cartBadge').innerText = cart.length; }
+        function clearCart() { cart = []; renderCart(); updateCartBadge(); }
+        function removeCartItem(idx) { cart.splice(idx, 1); renderCart(); updateCartBadge(); }
+        
+        function renderCart() {
+            let html = "", total = 0;
+            cart.forEach((c, idx) => {
+                total += c.amt;
+                html += `<div class="cart-item">
+                    <div style="color:var(--gold);">${c.num}</div>
+                    <div>${c.amt}</div>
+                    <div>${c.isR ? '🔄' : '-'}</div>
+                    <div class="del-btn" onclick="removeCartItem(${idx})">🗑</div>
+                </div>`;
+            });
+            document.getElementById('cartList').innerHTML = html || `<div style="text-align:center; color:var(--muted); padding:20px;">စာရင်းလွတ်နေပါသည်</div>`;
+            document.getElementById('cartTotalNums').innerText = cart.length;
+            document.getElementById('cartTotalAmt').innerText = total + " Ks";
         }
 
-        function addQuick2D() {
-            const text = document.getElementById('quick2DText').value;
-            const amt = parseInt(document.getElementById('quick2DAmt').value);
-            if (!text || !amt) return notify("ဂဏန်း နှင့် ငွေပမာဏ ထည့်ပါ။");
-            const matches = text.match(/\b\d{2}\b/g);
-            if (!matches) return notify("၂ လုံးဂဏန်းများ မှန်ကန်စွာ ထည့်ပါ။");
-            
-            matches.forEach(n => { if (!hotNumbers.includes(n)) cart2D.push({ num: n, amt }); });
-            document.getElementById('quick2DText').value = '';
-            switch2DTab('bet');
-        }
-
-        function render2DCart() {
-            const b = document.getElementById('cart2DList'); b.innerHTML = '';
-            cart2D.forEach((i, idx) => b.innerHTML += `<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #333;"><span>${i.num}</span><span>${i.amt} Ks</span><span style="color:red;" onclick="cart2D.splice(${idx},1); render2DCart();">X</span></div>`);
-            document.getElementById('cart2DBadge').innerText = cart2D.length;
-        }
-        async function submit2D() {
-            if (!cart2D.length) return;
-            const session = document.querySelector('input[name="betSession"]:checked').value;
-            const sessionText = session === 'Morning' ? '☀️ မနက်ပိုင်း' : '🌙 ညနေပိုင်း';
-            
-            let raw = 0; const items = {};
-            cart2D.forEach(i => { raw += i.amt; items[i.num] = (items[i.num] || 0) + i.amt; });
-            const net = raw - (raw * 0.08);
-            if (currentUser.balance < net) return notify("လက်ကျန်ငွေ မလုံလောက်ပါ။");
+        async function submitCart() {
+            if(!cart.length) return;
+            let raw = 0, items = {};
+            cart.forEach(c => { raw += c.amt; items[c.num] = (items[c.num] || 0) + c.amt; });
+            let com = curGame==='2D' ? 0.08 : 0.15;
+            let net = raw - (raw * com);
+            if(currentUser.balance < net) return notify("လက်ကျန်ငွေ မလုံလောက်ပါ");
             
             await fbPatch(`users/${currentUser.phone}`, { balance: currentUser.balance - net });
-            await fbPost('bets_2d', { user_phone: currentUser.phone, user_name: currentUser.name, session, items, raw_total: raw, net_paid: net, status: 'ACTIVE' });
+            let payload = { user_phone: currentUser.phone, user_name: currentUser.name, items, raw_total: raw, net_paid: net, status: 'ACTIVE' };
+            if(curGame==='2D') payload.session = document.querySelector('input[name="bSession"]:checked').value;
             
-            let lines = ""; for (let n in items) lines += `${n} - ${items[n]}\n`;
-            await sendTgText(`🎰 **2D အသစ် (${sessionText})**\nအမည်: ${currentUser.name}\n${lines}\nအမှန်ကျသင့်: ${net} Ks`);
-            cart2D = []; render2DCart(); notify("ထိုးပြီးပါပြီ။"); syncFirebaseData(); goScreen('screen-dashboard');
-        }
-
-        function addQuick3D() {
-            const text = document.getElementById('quick3DText').value;
-            const amt = parseInt(document.getElementById('quick3DAmt').value);
-            if (!text || !amt) return notify("ဂဏန်း နှင့် ငွေပမာဏ ထည့်ပါ။");
-            const matches = text.match(/\b\d{3}\b/g);
-            if (!matches) return notify("၃ လုံးဂဏန်းများ မှန်ကန်စွာ ထည့်ပါ။");
+            await fbPost(`bets_${curGame.toLowerCase()}`, payload);
             
-            matches.forEach(n => { cart3D.push({ num: n, amt }); });
-            document.getElementById('quick3DText').value = '';
-            switch3DTab('bet');
-        }
-
-        function render3DCart() {
-            const b = document.getElementById('cart3DList'); b.innerHTML = '';
-            cart3D.forEach((i, idx) => b.innerHTML += `<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #333;"><span>${i.num}</span><span>${i.amt} Ks</span><span style="color:red;" onclick="cart3D.splice(${idx},1); render3DCart();">X</span></div>`);
-            document.getElementById('cart3DBadge').innerText = cart3D.length;
-        }
-        async function submit3D() {
-            if (!cart3D.length) return;
-            let raw = 0; const items = {};
-            cart3D.forEach(i => { raw += i.amt; items[i.num] = (items[i.num] || 0) + i.amt; });
-            const net = raw - (raw * 0.15);
-            if (currentUser.balance < net) return notify("လက်ကျန်ငွေ မလုံလောက်ပါ။");
+            let tgTxt = `🎰 **${curGame} အသစ်**\nအမည်: ${currentUser.name}\n`;
+            for(let n in items) tgTxt += `${n} - ${items[n]}\n`;
+            sendTg(tgTxt + `ကျသင့်: ${net} Ks`);
             
-            await fbPatch(`users/${currentUser.phone}`, { balance: currentUser.balance - net });
-            await fbPost('bets_3d', { user_phone: currentUser.phone, user_name: currentUser.name, items, raw_total: raw, net_paid: net, status: 'ACTIVE' });
-            
-            let lines = ""; for (let n in items) lines += `${n} - ${items[n]}\n`;
-            await sendTgText(`🎲 **3D အသစ်**\nအမည်: ${currentUser.name}\n${lines}\nအမှန်ကျသင့်: ${net} Ks`);
-            cart3D = []; render3DCart(); notify("ထိုးပြီးပါပြီ။"); syncFirebaseData(); goScreen('screen-dashboard');
+            clearCart(); notify("အောင်မြင်စွာ ထိုးပြီးပါပြီ"); syncFirebaseData(); goScreen('screen-dashboard');
         }
     </script>
 </body>
